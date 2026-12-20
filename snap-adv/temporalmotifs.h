@@ -240,9 +240,9 @@ class ThreeTEdgeStarCounter : public StarTriad3TEdgeCounter<StarEdgeData> {
   ThreeTEdgeStarCounter(int max_nodes) : max_nodes_(max_nodes) {}
 
   // Counting conventions follow TempMotifCounter::Count3TEdge3NodeStars().
-  int PreCount(int dir1, int dir2, int dir3) { return pre_counts_(dir1, dir2, dir3); }
-  int PosCount(int dir1, int dir2, int dir3) { return pos_counts_(dir1, dir2, dir3); }
-  int MidCount(int dir1, int dir2, int dir3) { return mid_counts_(dir1, dir2, dir3); }
+  TUInt64 PreCount(int dir1, int dir2, int dir3) { return pre_counts_(dir1, dir2, dir3); }
+  TUInt64 PosCount(int dir1, int dir2, int dir3) { return pos_counts_(dir1, dir2, dir3); }
+  TUInt64 MidCount(int dir1, int dir2, int dir3) { return mid_counts_(dir1, dir2, dir3); }
 
  protected:
   void InitializeCounters();
@@ -276,7 +276,7 @@ class ThreeTEdgeTriadCounter : public StarTriad3TEdgeCounter<TriadEdgeData> {
       max_nodes_(max_nodes), node_u_(node_u), node_v_(node_v) {}
 
   // Counting conventions follow TempMotifCounter::Count3TEdgeTriads().
-  int Counts(int dir1, int dir2, int dir3) { return triad_counts_(dir1, dir2, dir3); }
+  TUInt64 Counts(int dir1, int dir2, int dir3) { return triad_counts_(dir1, dir2, dir3); }
 
  protected:
   void InitializeCounters();
